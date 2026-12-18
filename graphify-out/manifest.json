@@ -1,0 +1,152 @@
+{
+  "astro.config.mjs": {
+    "mtime": 1797590756.9247305,
+    "ast_hash": "80cd1ee57adf82e441e2ea08250c74a7",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1797592120.163337,
+    "ast_hash": "f4e173dc9fb82f01965c0904cd4c3c77",
+    "semantic_hash": ""
+  },
+  "src/components/About.astro": {
+    "mtime": 1797590852.8578117,
+    "ast_hash": "6cf6385f59b336cba2c89c44c4972c95",
+    "semantic_hash": ""
+  },
+  "src/components/Contact.astro": {
+    "mtime": 1797590863.9925852,
+    "ast_hash": "3afa277ed40da94b4ff70a1b87adf83e",
+    "semantic_hash": ""
+  },
+  "src/components/Experience.astro": {
+    "mtime": 1797590852.9064276,
+    "ast_hash": "1c93a890f4a24f7d547429026b124e8d",
+    "semantic_hash": ""
+  },
+  "src/components/Footer.astro": {
+    "mtime": 1797590864.042613,
+    "ast_hash": "79b303cca1d34758adfffd8673bfb569",
+    "semantic_hash": ""
+  },
+  "src/components/Header.astro": {
+    "mtime": 1797591193.7860425,
+    "ast_hash": "a753c937106fa8d27f0c5c8a90f674f5",
+    "semantic_hash": ""
+  },
+  "src/components/Hero.astro": {
+    "mtime": 1797590852.798502,
+    "ast_hash": "bed32c0fe5b270c01f68722c2f358cf6",
+    "semantic_hash": ""
+  },
+  "src/components/Modal.astro": {
+    "mtime": 1797590864.087136,
+    "ast_hash": "dcb51cd6617785ea68b97d75531646d6",
+    "semantic_hash": ""
+  },
+  "src/components/Overlays.astro": {
+    "mtime": 1797590864.135577,
+    "ast_hash": "9007e70c923de659a4fee2313a45b406",
+    "semantic_hash": ""
+  },
+  "src/components/Projects.astro": {
+    "mtime": 1797590863.847367,
+    "ast_hash": "2fdbb071304080e5d92e4fbf4081e216",
+    "semantic_hash": ""
+  },
+  "src/components/QaSection.astro": {
+    "mtime": 1797590863.9492965,
+    "ast_hash": "231959a45ff8616937b66b8281b4bc2f",
+    "semantic_hash": ""
+  },
+  "src/components/Skills.astro": {
+    "mtime": 1797590863.8940194,
+    "ast_hash": "36f5abeda5e4b5adf0f1a01c1ae35e28",
+    "semantic_hash": ""
+  },
+  "src/data/projects.js": {
+    "mtime": 1797590772.5868592,
+    "ast_hash": "50330767ecb09a17c362f48ccf1ffddc",
+    "semantic_hash": ""
+  },
+  "src/data/siteConfig.js": {
+    "mtime": 1797591187.2558897,
+    "ast_hash": "210a179b0b97071f2b1a564f9ee08f3e",
+    "semantic_hash": ""
+  },
+  "src/env.d.ts": {
+    "mtime": 1797591121.195132,
+    "ast_hash": "a34c63603f2fc704c29af63d4a960109",
+    "semantic_hash": ""
+  },
+  "src/layouts/BaseLayout.astro": {
+    "mtime": 1797590839.5917735,
+    "ast_hash": "842d8ea614ab7b97453c4a7de297d9e6",
+    "semantic_hash": ""
+  },
+  "src/pages/index.astro": {
+    "mtime": 1797590872.4589384,
+    "ast_hash": "c7f44456c056993eb27840f59dc935fb",
+    "semantic_hash": ""
+  },
+  "src/scripts/constants.js": {
+    "mtime": 1797590885.2671642,
+    "ast_hash": "2aa7b3ce5403aa625702f1ad63ac88e2",
+    "semantic_hash": ""
+  },
+  "src/scripts/contact.js": {
+    "mtime": 1797590897.263102,
+    "ast_hash": "f5acb944ac3eb2610ef4441753b34f25",
+    "semantic_hash": ""
+  },
+  "src/scripts/dom.js": {
+    "mtime": 1797590885.3278255,
+    "ast_hash": "f4a3d1164e3a2fa09f799b3616ead437",
+    "semantic_hash": ""
+  },
+  "src/scripts/effects.js": {
+    "mtime": 1797590907.9561474,
+    "ast_hash": "550802de2d1a63a206d99df44749e627",
+    "semantic_hash": ""
+  },
+  "src/scripts/links.js": {
+    "mtime": 1797590897.1611593,
+    "ast_hash": "249a50414e7eee600125b4e3cdc29f31",
+    "semantic_hash": ""
+  },
+  "src/scripts/main.js": {
+    "mtime": 1797590908.0618527,
+    "ast_hash": "fb5b3f9ad7ee4a1bebe6d40f94495a5c",
+    "semantic_hash": ""
+  },
+  "src/scripts/navigation.js": {
+    "mtime": 1797590885.435474,
+    "ast_hash": "e06f1a4ff8b2c6bdbf1cb05a72bd457a",
+    "semantic_hash": ""
+  },
+  "src/scripts/projects.js": {
+    "mtime": 1797590897.2126632,
+    "ast_hash": "69f69831bdad824887bb72f45f9bd094",
+    "semantic_hash": ""
+  },
+  "src/scripts/scroll.js": {
+    "mtime": 1797590908.0088687,
+    "ast_hash": "b7dd0c36c6f9e2bf7a19188fba3af8f0",
+    "semantic_hash": ""
+  },
+  "src/scripts/theme.js": {
+    "mtime": 1797590885.3861802,
+    "ast_hash": "9cab2d9efe2244ad4110774c4f0cd86f",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1797590756.9826586,
+    "ast_hash": "2468ad4201072028f1f60c1591299ac9",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1797590025.2363815,
+    "ast_hash": "ff283d0ff40c293d9dc5384e2791a3dc",
+    "semantic_hash": ""
+  }
+}

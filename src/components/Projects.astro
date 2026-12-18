@@ -1,0 +1,34 @@
+---
+import { projects } from '../data/projects.js';
+---
+
+<section id="projects">
+  <span class="chapter-label">CHAPTER 3 · THE ISSUES</span>
+  <h2>Projects</h2>
+  <div class="filter-group" id="project-filters">
+    <button class="button is-active" data-filter="all">Semua</button
+    ><button class="button" data-filter="web">Web / System Info</button
+    ><button class="button" data-filter="ai">AI / Innovation</button
+    ><button class="button" data-filter="qa">QA Testing</button>
+  </div>
+  <div class="grid grid--two-column" id="project-grid">
+    {
+      projects.map((project, index) => (
+        <article class="panel card" data-categories={project.categories.join(' ')}>
+          <div class="emoji">{project.emoji}</div>
+          <h3>{project.title}</h3>
+          <p class="role-text">{project.role}</p>
+          <p>{project.summary}</p>
+          <div class="chips">
+            {project.stack.map((item) => (
+              <span>{item}</span>
+            ))}
+          </div>
+          <button class="button button--small" data-project-index={index}>
+            BACA ISSUE ▶
+          </button>
+        </article>
+      ))
+    }
+  </div>
+</section>

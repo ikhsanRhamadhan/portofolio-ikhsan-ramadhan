@@ -1,0 +1,125 @@
+[data-mode='pro'] body {
+  background: color-mix(in srgb, var(--color-bg) 40%, var(--color-card));
+  font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+  font-weight: 600;
+}
+
+[data-mode='pro']
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    .display-text,
+    .button,
+    .nav a,
+    .stats b,
+    .chapter-label,
+    .qa-grid .panel div,
+    #back-to-top,
+    .award-badge
+  ) {
+  font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+[data-mode='pro'] .hero h1 {
+  font-size: clamp(32px, 5.5vw, 56px);
+  text-shadow: none;
+}
+
+[data-mode='pro'] h2 {
+  font-size: clamp(28px, 4.5vw, 40px);
+  text-shadow: none;
+}
+
+[data-mode='pro'] h3 {
+  font-size: 22px;
+}
+
+[data-mode='pro'] .nav a,
+[data-mode='pro'] .button {
+  font-size: 16px;
+}
+
+[data-mode='pro'] .stats b {
+  font-size: 38px;
+}
+
+[data-mode='pro'] :is(h4, .skill-card h3) {
+  color: var(--color-ink);
+}
+
+[data-mode='pro']
+  :is(
+    .logo,
+    .chapter-label,
+    .issue-caption,
+    .open-status,
+    .trophy-label,
+    .avatar,
+    .badge-wrap,
+    .icon-button,
+    .button,
+    .panel,
+    .nav a,
+    .chips span,
+    .tags span
+  ) {
+  transform: none !important;
+}
+
+[data-mode='pro'] :is(.logo, .chapter-label, .issue-caption, .icon-button, .button, .avatar) {
+  box-shadow: none !important;
+}
+
+[data-mode='pro'] .panel {
+  box-shadow: 0 2px 10px var(--color-shadow);
+  border-radius: 10px;
+}
+
+[data-mode='pro'] :is(.panel, .button, .avatar, .icon-button, input, textarea) {
+  border-width: 2px;
+}
+
+[data-mode='pro'] .logo {
+  background: none;
+  border: 0;
+  color: var(--color-ink);
+  padding: 0;
+}
+
+[data-mode='pro'] .speech-bubble {
+  border-width: 2px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+[data-mode='pro'] .speech-bubble::before,
+[data-mode='pro'] .speech-bubble::after {
+  display: none;
+}
+
+[data-mode='pro'] .badge-wrap {
+  filter: none;
+  right: 12px;
+  top: 12px;
+}
+
+[data-mode='pro'] .award-badge {
+  clip-path: none;
+  width: auto;
+  height: auto;
+  padding: 2px 14px;
+  border-radius: 99px;
+  font-size: 17px;
+}
+
+[data-mode='pro'] .award-badge br {
+  display: none;
+}
+
+[data-mode='pro'] .click-effect {
+  display: none;
+}

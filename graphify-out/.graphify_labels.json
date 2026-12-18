@@ -1,0 +1,11 @@
+{
+  "0": "select",
+  "1": "package.json",
+  "2": "index.astro",
+  "3": "theme.js",
+  "4": "scripts/projects.js",
+  "5": "effects.js",
+  "6": "tsconfig.json",
+  "7": "astro.config.mjs",
+  "8": "env.d.ts"
+}

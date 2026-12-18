@@ -1,0 +1,39 @@
+---
+import { SITE_CONFIG } from '../data/siteConfig.js';
+---
+
+<section id="contact">
+  <span class="chapter-label">CHAPTER 6 · CALL THE HERO</span>
+  <h2>Contact</h2>
+  <div class="contact-grid">
+    <div>
+      <button class="button button--yellow" id="copy-email">
+        📋 {SITE_CONFIG.email}
+      </button>
+      <a
+        class="button button--cyan"
+        href="https://wa.me/6289507532454"
+        target="_blank"
+        rel="noopener"
+        >💬 WhatsApp +62 895-0753-2454</a
+      >
+      <a class="button" data-link-key="gh" href="#">GitHub</a
+      ><a class="button button--yellow" data-link-key="li" href="#">LinkedIn</a>
+    </div>
+    <form class="panel" id="contact-form" novalidate>
+      <label
+        >Nama<input id="name" autocomplete="name" /><span class="error-message"></span
+      ></label>
+      <label
+        >Email<input id="email" type="email" autocomplete="email" /><span
+          class="error-message"
+        ></span
+      ></label>
+      <label>Subjek<input id="subject" /><span class="error-message"></span></label>
+      <label
+        >Pesan<textarea id="message" rows="4"></textarea><span class="error-message"></span
+      ></label>
+      <button class="button" type="submit">KIRIM PESAN!</button>
+    </form>
+  </div>
+</section>

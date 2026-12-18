@@ -1,0 +1,1558 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>
+      Muhamad Ikhsan Ramadhan – Software Engineer &amp; Full-Stack Web Developer
+    </title>
+    <meta
+      name="claude:search"
+      content="Portofolio pribadi bertema buku komik milik mahasiswa Teknik Informatika dan software engineer. Pengunjung membaca pengalaman, proyek, skill, dan bisa mengirim pesan. Tampilan panel komik, balon ucapan, dan mode gelap. Mirip situs portofolio developer."
+    />
+    <meta
+      name="description"
+      content="Portofolio Muhamad Ikhsan Ramadhan: Software Engineer, Full-Stack Web Developer, QA Tester. Juara 3 REACTOR Hackathon 2025."
+    />
+    <meta property="og:title" content="Muhamad Ikhsan Ramadhan – Portofolio" />
+    <meta
+      property="og:description"
+      content="Software Engineer & Full-Stack Web Developer. Proyek AMDALNET dan SMART-ECU Diagnosis AI."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fff4d6;
+        --card: #fff;
+        --ink: #141414;
+        --line: #141414;
+        --sh: #141414;
+        --y: #ffd93b;
+        --r: #e8232b;
+        --b: #2f6bff;
+        --c: #6fdcff;
+        --dot: rgba(0, 0, 0, 0.13);
+        --nav: #ffd93b;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #15152e;
+          --card: #23234a;
+          --ink: #f6f2e6;
+          --line: #f6f2e6;
+          --sh: #ffd93b;
+          --dot: rgba(255, 255, 255, 0.08);
+          --nav: #2a2a5a;
+        }
+      }
+
+      :root[data-theme="dark"] {
+        --bg: #15152e;
+        --card: #23234a;
+        --ink: #f6f2e6;
+        --line: #f6f2e6;
+        --sh: #ffd93b;
+        --dot: rgba(255, 255, 255, 0.08);
+        --nav: #2a2a5a;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(78px + env(safe-area-inset-top, 0px));
+      }
+
+      body {
+        font-family: "Comic Neue", "Comic Sans MS", "Segoe UI", sans-serif;
+        font-weight: 700;
+        font-size: 17px;
+        line-height: 1.55;
+        background: var(--bg)
+          radial-gradient(var(--dot) 1.6px, transparent 1.7px) 0 0/14px 14px;
+        color: var(--ink);
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0 0 auto;
+        height: env(safe-area-inset-top, 0px);
+        background: var(--nav);
+        z-index: 30;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      .bang {
+        font-family: Bangers, Impact, "Arial Black", sans-serif;
+        font-weight: 400;
+        letter-spacing: 0.04em;
+        line-height: 1.08;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      :focus-visible {
+        outline: 4px solid #ff8a00;
+        outline-offset: 3px;
+      }
+
+      .skip {
+        position: absolute;
+        left: -999px;
+        background: var(--y);
+        color: #111;
+        padding: 8px;
+      }
+
+      .skip:focus {
+        left: 8px;
+        top: 8px;
+        z-index: 99;
+      }
+
+      #bar {
+        position: fixed;
+        top: env(safe-area-inset-top, 0px);
+        left: 0;
+        height: 6px;
+        width: 0;
+        background: var(--r);
+        z-index: 40;
+      }
+
+      header {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 18px;
+        background: var(--nav);
+        border-bottom: 4px solid var(--line);
+        transition: 0.2s;
+      }
+
+      header.sc {
+        background: color-mix(in srgb, var(--nav) 78%, transparent);
+        backdrop-filter: blur(8px);
+      }
+
+      .logo {
+        font-size: 28px;
+        text-decoration: none;
+        color: #111;
+        background: var(--y);
+        border: 3px solid #111;
+        padding: 0 10px;
+        transform: rotate(-3deg);
+        box-shadow: 3px 3px 0 #111;
+      }
+
+      .logo b {
+        color: var(--r);
+        font-weight: 400;
+      }
+
+      nav {
+        display: flex;
+        gap: 2px;
+        margin-left: auto;
+      }
+
+      nav a {
+        font-family: Bangers, Impact, sans-serif;
+        font-size: 19px;
+        letter-spacing: 0.05em;
+        text-decoration: none;
+        padding: 2px 10px;
+        border: 3px solid transparent;
+        border-radius: 6px;
+        color: var(--ink);
+      }
+
+      nav a:hover,
+      nav a.on {
+        border-color: var(--line);
+        background: var(--card);
+        transform: rotate(-2deg);
+      }
+
+      .ib {
+        font-size: 20px;
+        background: var(--card);
+        color: var(--ink);
+        border: 3px solid var(--line);
+        border-radius: 6px;
+        padding: 2px 9px;
+        cursor: pointer;
+        box-shadow: 3px 3px 0 var(--sh);
+      }
+
+      .bg {
+        display: none;
+      }
+
+      .btn {
+        display: inline-block;
+        font-family: Bangers, Impact, sans-serif;
+        letter-spacing: 0.05em;
+        font-size: 21px;
+        background: var(--r);
+        color: #fff;
+        border: 4px solid var(--line);
+        box-shadow: 5px 5px 0 var(--sh);
+        padding: 5px 18px;
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 6px;
+        transition: 0.1s;
+      }
+
+      .btn:hover {
+        transform: translate(-2px, -2px) rotate(-1deg);
+        box-shadow: 8px 8px 0 var(--sh);
+      }
+
+      .btn:active {
+        transform: translate(3px, 3px);
+        box-shadow: 2px 2px 0 var(--sh);
+      }
+
+      .btn.y {
+        background: var(--y);
+        color: #111;
+      }
+
+      .btn.c {
+        background: var(--c);
+        color: #111;
+      }
+
+      .btn.sm {
+        font-size: 17px;
+        padding: 2px 12px;
+      }
+
+      section {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 60px 20px;
+      }
+
+      .ch {
+        display: inline-block;
+        font-family: Bangers, Impact, sans-serif;
+        font-size: 20px;
+        background: var(--y);
+        color: #111;
+        border: 3px solid var(--line);
+        padding: 0 12px;
+        transform: rotate(-2deg);
+        box-shadow: 4px 4px 0 var(--sh);
+      }
+
+      h2 {
+        font-size: clamp(36px, 6vw, 58px);
+        margin: 10px 0 26px;
+        text-shadow: 3px 3px 0 var(--r);
+      }
+
+      .pn {
+        background: var(--card);
+        border: 4px solid var(--line);
+        box-shadow: 7px 7px 0 var(--sh);
+        padding: 18px;
+        border-radius: 6px;
+      }
+
+      .g {
+        display: grid;
+        gap: 24px;
+      }
+
+      .g2 {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 34px;
+        align-items: center;
+        padding-top: 40px;
+      }
+
+      .cap {
+        display: inline-block;
+        background: var(--y);
+        color: #111;
+        border: 3px solid var(--line);
+        padding: 2px 12px;
+        box-shadow: 4px 4px 0 var(--sh);
+        font-size: 15px;
+      }
+
+      .hero h1 {
+        font-size: clamp(42px, 8vw, 84px);
+        margin: 16px 0;
+        text-shadow: 4px 4px 0 var(--r);
+      }
+
+      .bub {
+        position: relative;
+        background: #fff;
+        color: #111;
+        border: 4px solid #111;
+        border-radius: 24px;
+        padding: 14px 20px;
+        margin: 8px 0 34px;
+        max-width: 520px;
+      }
+
+      .bub::before,
+      .bub::after {
+        content: "";
+        position: absolute;
+        left: 40px;
+        border: 14px solid transparent;
+        border-bottom: 0;
+      }
+
+      .bub::before {
+        bottom: -26px;
+        border-top: 26px solid #111;
+      }
+
+      .bub::after {
+        bottom: -19px;
+        border-top: 22px solid #fff;
+        left: 43px;
+        border-width: 11px;
+        border-bottom: 0;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 22px;
+      }
+
+      .tags span,
+      .chips span {
+        background: var(--y);
+        color: #111;
+        border: 3px solid var(--line);
+        padding: 0 11px;
+        border-radius: 99px;
+        font-size: 15px;
+        transition: transform 0.15s;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 10px 0;
+      }
+
+      .chips span:hover {
+        transform: rotate(-4deg) scale(1.1);
+      }
+
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .av {
+        position: relative;
+        border: 5px solid var(--line);
+        box-shadow: 10px 10px 0 var(--sh);
+        transform: rotate(2deg);
+        background: var(--c);
+        max-width: 340px;
+        margin: auto;
+      }
+
+      .av svg {
+        display: block;
+        width: 100%;
+      }
+
+      .bw {
+        position: absolute;
+        right: -26px;
+        top: -30px;
+        filter: drop-shadow(3px 3px 0 #111);
+        transform: rotate(12deg);
+      }
+
+      .burst {
+        background: var(--r);
+        color: #fff;
+        width: 120px;
+        height: 120px;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        font-family: Bangers, Impact, sans-serif;
+        font-size: 24px;
+        line-height: 1;
+        clip-path: polygon(
+          50% 0,
+          61% 20%,
+          82% 9%,
+          78% 33%,
+          100% 38%,
+          82% 55%,
+          95% 78%,
+          70% 75%,
+          63% 100%,
+          50% 82%,
+          37% 100%,
+          30% 75%,
+          5% 78%,
+          18% 55%,
+          0 38%,
+          22% 33%,
+          18% 9%,
+          39% 20%
+        );
+      }
+
+      .open {
+        display: inline-block;
+        background: #2ed47a;
+        color: #111;
+        border: 3px solid var(--line);
+        padding: 0 12px;
+        transform: rotate(-2deg);
+        margin-bottom: 10px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 16px;
+        margin-top: 44px;
+        text-align: center;
+      }
+
+      .stats .pn {
+        background: var(--c);
+        color: #111;
+        padding: 10px;
+      }
+
+      .stats b {
+        display: block;
+        font:
+          400 46px Bangers,
+          Impact,
+          sans-serif;
+      }
+
+      .tl {
+        border-left: 6px solid var(--line);
+        padding-left: 24px;
+        display: grid;
+        gap: 24px;
+        margin-left: 8px;
+      }
+
+      .tl > .pn {
+        position: relative;
+      }
+
+      .tl > .pn::before {
+        content: "";
+        position: absolute;
+        left: -42px;
+        top: 20px;
+        width: 20px;
+        height: 20px;
+        background: var(--r);
+        border: 4px solid var(--line);
+        border-radius: 50%;
+      }
+
+      .date {
+        display: inline-block;
+        background: var(--b);
+        color: #fff;
+        padding: 0 10px;
+        border: 3px solid var(--line);
+        font-size: 15px;
+      }
+
+      .trophy {
+        background: var(--y);
+        color: #111;
+        border: 3px solid var(--line);
+        padding: 0 10px;
+        display: inline-block;
+        transform: rotate(-3deg);
+      }
+
+      h3 {
+        font-size: 28px;
+        margin: 8px 0 2px;
+      }
+
+      h4 {
+        font-size: 22px;
+        margin: 14px 0 2px;
+        color: var(--r);
+      }
+
+      ul {
+        padding-left: 20px;
+      }
+
+      .rl {
+        color: var(--b);
+      }
+
+      :root[data-theme="dark"] .rl {
+        color: var(--c);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .rl {
+          color: var(--c);
+        }
+      }
+
+      .fl {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 26px;
+      }
+
+      .fl .btn {
+        background: var(--card);
+        color: var(--ink);
+      }
+
+      .fl .btn.on {
+        background: var(--y);
+        color: #111;
+      }
+
+      .em {
+        font-size: 44px;
+      }
+
+      .card .btn {
+        margin-top: 8px;
+      }
+
+      .card[hidden] {
+        display: none;
+      }
+
+      .sk h3 {
+        color: var(--r);
+      }
+
+      .q {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 18px;
+      }
+
+      .q .pn {
+        padding: 0;
+        overflow: hidden;
+      }
+
+      .q .pn div {
+        background: var(--y);
+        color: #111;
+        padding: 4px 12px;
+        border-bottom: 4px solid var(--line);
+        font:
+          400 22px Bangers,
+          Impact,
+          sans-serif;
+      }
+
+      .q p {
+        padding: 12px;
+      }
+
+      .bug {
+        margin-top: 26px;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 15px;
+        border-style: dashed;
+      }
+
+      .bug b {
+        color: var(--r);
+      }
+
+      .ct {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 26px;
+      }
+
+      .ct a.btn,
+      .ct button.btn {
+        display: block;
+        text-align: center;
+        margin-bottom: 14px;
+      }
+
+      label {
+        display: block;
+        margin-top: 10px;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        font: inherit;
+        background: var(--bg);
+        color: var(--ink);
+        border: 3px solid var(--line);
+        padding: 8px 10px;
+        border-radius: 6px;
+      }
+
+      .er {
+        color: var(--r);
+        font-size: 15px;
+        min-height: 20px;
+        display: block;
+      }
+
+      footer {
+        text-align: center;
+        padding: 30px 20px calc(30px + env(safe-area-inset-bottom, 0px));
+        border-top: 4px solid var(--line);
+        background: var(--y);
+        color: #111;
+      }
+
+      footer .bang {
+        font-size: 30px;
+      }
+
+      #md {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        z-index: 50;
+        display: grid;
+        place-items: center;
+        padding: 16px;
+      }
+
+      #md[hidden] {
+        display: none;
+      }
+
+      #mb {
+        max-width: 640px;
+        max-height: 88vh;
+        overflow: auto;
+        width: 100%;
+        position: relative;
+        animation: pop 0.25s;
+      }
+
+      .x {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+      }
+
+      #toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+        transform: translate(-50%, 150%);
+        background: var(--y);
+        color: #111;
+        border: 4px solid #111;
+        box-shadow: 5px 5px 0 #111;
+        padding: 8px 18px;
+        z-index: 60;
+        transition: 0.25s;
+        max-width: 90vw;
+        text-align: center;
+      }
+
+      #toast.on {
+        transform: translate(-50%, 0);
+      }
+
+      #top {
+        position: fixed;
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        z-index: 25;
+        display: none;
+        font-family: Bangers, Impact, sans-serif;
+        font-size: 20px;
+      }
+
+      #top.on {
+        display: block;
+      }
+
+      .fx {
+        position: fixed;
+        pointer-events: none;
+        z-index: 70;
+        font:
+          400 34px Bangers,
+          Impact,
+          sans-serif;
+        color: var(--r);
+        -webkit-text-stroke: 2px #111;
+        animation: fx 0.6s forwards;
+      }
+
+      .rv {
+        opacity: 0;
+        transform: translateY(20px) rotate(-1deg);
+        transition: 0.45s;
+      }
+
+      .rv.in {
+        opacity: 1;
+        transform: none;
+      }
+
+      @keyframes fx {
+        from {
+          transform: scale(0.4) rotate(-12deg);
+        }
+
+        40% {
+          transform: scale(1.3) rotate(8deg);
+          opacity: 1;
+        }
+
+        to {
+          transform: scale(1) translateY(-30px);
+          opacity: 0;
+        }
+      }
+
+      @keyframes pop {
+        from {
+          transform: scale(0.7) rotate(-3deg);
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 1000px) {
+        .bg {
+          display: inline-block;
+        }
+
+        nav {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          background: var(--nav);
+          border-bottom: 4px solid var(--line);
+          padding: 10px;
+        }
+
+        nav.o {
+          display: flex;
+        }
+
+        .cv {
+          display: none;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .hero,
+        .ct {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .ml {
+          display: none;
+        }
+      }
+
+      :root[data-mode="pro"] {
+        --y: #dce6ff;
+        --r: #2f55d4;
+        --c: #e3f2ff;
+        --dot: transparent;
+        --sh: rgba(0, 0, 0, 0.18);
+        --nav: var(--card);
+      }
+
+      [data-mode="pro"] body {
+        background: color-mix(in srgb, var(--bg) 40%, var(--card));
+        font-family: "Segoe UI", system-ui, Arial, sans-serif;
+        font-weight: 600;
+      }
+
+      [data-mode="pro"]
+        :is(
+          h1,
+          h2,
+          h3,
+          h4,
+          .bang,
+          .btn,
+          nav a,
+          .stats b,
+          .ch,
+          .q .pn div,
+          #top,
+          .burst
+        ) {
+        font-family: "Segoe UI", system-ui, Arial, sans-serif;
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+
+      [data-mode="pro"] .hero h1 {
+        font-size: clamp(32px, 5.5vw, 56px);
+        text-shadow: none;
+      }
+
+      [data-mode="pro"] h2 {
+        font-size: clamp(28px, 4.5vw, 40px);
+        text-shadow: none;
+      }
+
+      [data-mode="pro"] h3 {
+        font-size: 22px;
+      }
+
+      [data-mode="pro"] nav a,
+      [data-mode="pro"] .btn {
+        font-size: 16px;
+      }
+
+      [data-mode="pro"] .stats b {
+        font-size: 38px;
+      }
+
+      [data-mode="pro"] :is(h4, .sk h3) {
+        color: var(--ink);
+      }
+
+      [data-mode="pro"]
+        :is(
+          .logo,
+          .ch,
+          .cap,
+          .open,
+          .trophy,
+          .av,
+          .bw,
+          .ib,
+          .btn,
+          .pn,
+          nav a,
+          .chips span,
+          .tags span
+        ) {
+        transform: none !important;
+      }
+
+      [data-mode="pro"] :is(.logo, .ch, .cap, .ib, .btn, .av) {
+        box-shadow: none !important;
+      }
+
+      [data-mode="pro"] .pn {
+        box-shadow: 0 2px 10px var(--sh);
+        border-radius: 10px;
+      }
+
+      [data-mode="pro"] :is(.pn, .btn, .av, .ib, input, textarea) {
+        border-width: 2px;
+      }
+
+      [data-mode="pro"] .logo {
+        background: none;
+        border: 0;
+        color: var(--ink);
+        padding: 0;
+      }
+
+      [data-mode="pro"] .bub {
+        border-width: 2px;
+        border-radius: 14px;
+        margin-bottom: 20px;
+      }
+
+      [data-mode="pro"] .bub::before,
+      [data-mode="pro"] .bub::after {
+        display: none;
+      }
+
+      [data-mode="pro"] .bw {
+        filter: none;
+        right: 12px;
+        top: 12px;
+      }
+
+      [data-mode="pro"] .burst {
+        clip-path: none;
+        width: auto;
+        height: auto;
+        padding: 2px 14px;
+        border-radius: 99px;
+        font-size: 17px;
+      }
+
+      [data-mode="pro"] .burst br {
+        display: none;
+      }
+
+      [data-mode="pro"] .fx {
+        display: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+
+        .rv {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Lewati ke konten</a>
+    <div id="bar"></div>
+    <header id="hd">
+      <a class="logo bang" href="#home">IKHSAN<b>#1</b></a>
+      <nav id="nv" aria-label="Navigasi utama">
+        <a href="#home">Home</a><a href="#about">About</a
+        ><a href="#experience">Experience</a><a href="#projects">Projects</a
+        ><a href="#skills">Skills</a><a href="#qa">QA</a
+        ><a href="#contact">Contact</a>
+      </nav>
+      <button class="ib" id="mo" aria-label="Ganti gaya tampilan"></button>
+      <button class="ib" id="th" aria-label="Ganti mode terang/gelap">
+        🌙
+      </button>
+      <a class="btn sm y cv" data-k="cv" href="#">⬇ CV</a>
+      <button
+        class="ib bg"
+        id="bg"
+        aria-label="Buka menu"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+    </header>
+    <main id="main">
+      <section id="home" class="hero">
+        <div>
+          <span class="cap">ISSUE #1 · EDISI 2026</span><br />
+          <h1>SOFTWARE ENGINEER &amp; FULL-STACK WEB DEVELOPER</h1>
+          <div class="bub">
+            Halo, saya Ikhsan. Saya membangun sistem web dan memastikan hasilnya
+            bebas bug.
+          </div>
+          <div class="tags">
+            <span>Mahasiswa TI Unpam</span
+            ><span>Ex-Intern Software Engineer @ Braindevs Sistema</span
+            ><span>🏆 Juara 3 REACTOR Hackathon 2025</span>
+          </div>
+          <div class="cta">
+            <a class="btn" href="#projects">Lihat Proyek</a
+            ><a class="btn c" href="#contact">Hubungi Saya</a
+            ><a class="btn y" data-k="cv" href="#">Unduh CV (PDF)</a>
+          </div>
+        </div>
+        <div class="av">
+          <div class="bw">
+            <div class="burst">JUARA <br />3!</div>
+          </div>
+          <svg
+            viewBox="0 0 200 220"
+            role="img"
+            aria-label="Ilustrasi avatar komik Ikhsan"
+          >
+            <rect width="200" height="220" fill="#6FDCFF" />
+            <path
+              d="M30 220c0-50 30-70 70-70s70 20 70 70z"
+              fill="#2F6BFF"
+              stroke="#111"
+              stroke-width="5"
+            />
+            <text
+              x="100"
+              y="208"
+              text-anchor="middle"
+              font-family="Bangers,Impact"
+              font-size="28"
+              fill="#FFD93B"
+            >
+              &lt;/&gt;
+            </text>
+            <circle
+              cx="100"
+              cy="95"
+              r="52"
+              fill="#F2C29B"
+              stroke="#111"
+              stroke-width="5"
+            />
+            <path
+              d="M48 90c-4-50 40-62 70-48 26 6 36 30 34 48-14-22-40-30-104 0z"
+              fill="#111"
+            />
+            <circle cx="82" cy="102" r="5" fill="#111" />
+            <circle cx="118" cy="102" r="5" fill="#111" />
+            <path
+              d="M84 124q16 14 32 0"
+              fill="none"
+              stroke="#111"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+      </section>
+      <section style="padding-top: 0">
+        <div class="stats" id="st">
+          <div class="pn"><b data-n="1">0</b>Proyek skala nasional</div>
+          <div class="pn"><b data-n="8">0</b>Bulan magang</div>
+          <div class="pn"><b data-n="3">0</b>Juara hackathon</div>
+          <div class="pn"><b data-n="2">0</b>Peran: Dev + QA</div>
+        </div>
+      </section>
+
+      <section id="about">
+        <span class="ch">CHAPTER 1 · ORIGIN STORY</span>
+        <h2>About Me</h2>
+        <div class="g g2">
+          <div class="pn">
+            <p>
+              <span class="open">● Open to work</span> Terbuka untuk posisi Web
+              Developer, Software Engineer, atau QA Engineer.
+            </p>
+            <p>
+              Mahasiswa S1 Teknik Informatika Universitas Pamulang yang tertarik
+              pada pengembangan sistem informasi, web development, dan software
+              testing (QA). Saya suka mengubah masalah rumit menjadi sistem yang
+              rapi, dan memastikan sistem itu benar-benar tahan uji.
+            </p>
+          </div>
+          <div class="tl" style="margin-top: 6px">
+            <div class="pn">
+              <span class="date">2023 – Sekarang</span>
+              <h3>Universitas Pamulang</h3>
+              <p>S1 Teknik Informatika</p>
+            </div>
+            <div class="pn">
+              <span class="date">2020 – 2023</span>
+              <h3>MA Nurul Falah</h3>
+              <p>IPS: melatih analisis dan berpikir kritis.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience">
+        <span class="ch">CHAPTER 2 · MISSIONS</span>
+        <h2>Experience &amp; Achievements</h2>
+        <div class="tl">
+          <div class="pn">
+            <span class="date">Mei – Des 2026</span>
+            <h3>PT IlmuKomputerCom Braindevs Sistema</h3>
+            <p class="rl">Software Engineering Intern · AMDALNET (KLH-BPLH)</p>
+            <ul>
+              <li><b>Programmer:</b> pengembangan dan pemeliharaan fitur.</li>
+              <li>
+                <b>QA Tester:</b> pengujian sistem dan menekan jumlah bug.
+              </li>
+            </ul>
+          </div>
+          <div class="pn">
+            <span class="date">Des 2025</span>
+            <span class="trophy">🏆 Juara 3</span>
+            <h3>REACTOR Hackathon 2025</h3>
+            <p class="rl">Politeknik STMI Jakarta</p>
+            <p>
+              Membangun <b>SMART-ECU Diagnosis AI</b>, diagnosis kerusakan mesin
+              lewat analisis audio dan getaran.
+            </p>
+          </div>
+          <div class="pn">
+            <span class="date">2023 – 2024</span>
+            <h3>GoCoding Bootcamp</h3>
+            <p>
+              Program intensif web development: HTML, CSS, JS, PHP, dan
+              framework.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <span class="ch">CHAPTER 3 · THE ISSUES</span>
+        <h2>Projects</h2>
+        <div class="fl" id="fl">
+          <button class="btn on" data-f="all">Semua</button
+          ><button class="btn" data-f="web">Web / System Info</button
+          ><button class="btn" data-f="ai">AI / Innovation</button
+          ><button class="btn" data-f="qa">QA Testing</button>
+        </div>
+        <div class="g g2" id="pg"></div>
+      </section>
+
+      <section id="skills" class="sk">
+        <span class="ch">CHAPTER 4 · SUPERPOWERS</span>
+        <h2>Technical Skills</h2>
+        <div class="g g2">
+          <div class="pn">
+            <h3>Frontend</h3>
+            <div class="chips">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span
+              ><span>React.js</span><span>Tailwind CSS</span
+              ><span>Bootstrap</span>
+            </div>
+          </div>
+          <div class="pn">
+            <h3>Backend</h3>
+            <div class="chips">
+              <span>PHP</span><span>Laravel</span><span>CodeIgniter</span>
+            </div>
+          </div>
+          <div class="pn">
+            <h3>Database</h3>
+            <div class="chips"><span>MySQL</span><span>PostgreSQL</span></div>
+          </div>
+          <div class="pn">
+            <h3>Software Engineering &amp; QA</h3>
+            <div class="chips">
+              <span>QA Testing</span><span>Database Management</span
+              ><span>System Analysis</span><span>Problem Solving</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="qa">
+        <span class="ch">CHAPTER 5 · THE QA FILES</span>
+        <h2>QA Testing</h2>
+        <p style="margin-bottom: 20px">
+          Cara saya menguji sistem, dalam empat langkah.
+        </p>
+        <div class="q">
+          <div class="pn">
+            <div>1. ANALISIS</div>
+            <p>Pahami kebutuhan dan alur sistem sebelum menguji.</p>
+          </div>
+          <div class="pn">
+            <div>2. TEST CASE</div>
+            <p>Susun skenario normal, batas, dan gagal.</p>
+          </div>
+          <div class="pn">
+            <div>3. BLACK-BOX!</div>
+            <p>Uji dari sisi pengguna tanpa melihat kode.</p>
+          </div>
+          <div class="pn">
+            <div>4. LAPOR &amp; RETEST</div>
+            <p>Tulis bug report jelas, lalu uji ulang setelah diperbaiki.</p>
+          </div>
+        </div>
+        <div class="pn bug">
+          <b>BUG-001 (contoh ilustrasi)</b><br />Severity: Major · Status:
+          Retest<br />Langkah: 1) Buka form · 2) Kosongkan field wajib · 3) Klik
+          Simpan<br />Harapan: muncul pesan validasi · Aktual: data kosong
+          tersimpan
+        </div>
+      </section>
+
+      <section id="contact">
+        <span class="ch">CHAPTER 6 · CALL THE HERO</span>
+        <h2>Contact</h2>
+        <div class="ct">
+          <div>
+            <button class="btn y" id="cp">📋 iksanpribadi90@gmail.com</button>
+            <a
+              class="btn c"
+              href="https://wa.me/6289507532454"
+              target="_blank"
+              rel="noopener"
+              >💬 WhatsApp +62 895-0753-2454</a
+            >
+            <a class="btn" data-k="gh" href="#">GitHub</a
+            ><a class="btn y" data-k="li" href="#">LinkedIn</a>
+          </div>
+          <form class="pn" id="fm" novalidate>
+            <label
+              >Nama<input id="n" autocomplete="name" /><span class="er"></span
+            ></label>
+            <label
+              >Email<input id="e" type="email" autocomplete="email" /><span
+                class="er"
+              ></span
+            ></label>
+            <label>Subjek<input id="s" /><span class="er"></span></label>
+            <label
+              >Pesan<textarea id="m" rows="4"></textarea><span class="er"></span
+            ></label>
+            <button class="btn" type="submit">KIRIM PESAN!</button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="bang">TO BE CONTINUED…</div>
+      <p>© 2026 Muhamad Ikhsan Ramadhan</p>
+    </footer>
+    <div
+      id="md"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-label="Detail proyek"
+    >
+      <div class="pn" id="mb" tabindex="-1"></div>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <button class="btn y" id="top" aria-label="Kembali ke atas">▲ TOP</button>
+    <script>
+      const $ = (s, r = document) => r.querySelector(s),
+        $$ = (s, r = document) => [...r.querySelectorAll(s)];
+      // Isi cv, gh, li, photo dengan URL/path kamu. mode: "comic" atau "pro" (tampilan awal).
+      const CFG = {
+        cv: "",
+        gh: "",
+        li: "",
+        photo: "",
+        mode: "comic",
+        mail: "iksanpribadi90@gmail.com",
+      };
+      const R = document.documentElement;
+      let TT;
+      function toast(m) {
+        const t = $("#toast");
+        t.textContent = m;
+        t.classList.add("on");
+        clearTimeout(TT);
+        TT = setTimeout(() => t.classList.remove("on"), 2800);
+      }
+      const isDark = () =>
+        R.dataset.theme
+          ? R.dataset.theme === "dark"
+          : matchMedia("(prefers-color-scheme:dark)").matches;
+      function icon() {
+        $("#th").textContent = isDark() ? "☀️" : "🌙";
+      }
+      try {
+        const s = localStorage.getItem("th");
+        if (s) R.dataset.theme = s;
+      } catch (e) {}
+      icon();
+      $("#th").onclick = () => {
+        const n = isDark() ? "light" : "dark";
+        R.dataset.theme = n;
+        try {
+          localStorage.setItem("th", n);
+        } catch (e) {}
+        icon();
+      };
+      function mode(m, s) {
+        const p = m === "pro";
+        p ? (R.dataset.mode = "pro") : delete R.dataset.mode;
+        $("#mo").innerHTML = p
+          ? '🎭<span class="ml"> Mode Komik</span>'
+          : '👔<span class="ml"> Mode Pro</span>';
+        if (s)
+          try {
+            localStorage.setItem("mo", m);
+          } catch (e) {}
+      }
+      let M = CFG.mode;
+      try {
+        M = localStorage.getItem("mo") || M;
+      } catch (e) {}
+      mode(M);
+      $("#mo").onclick = () =>
+        mode(R.dataset.mode === "pro" ? "comic" : "pro", 1);
+      $("#bg").onclick = () => {
+        const o = $("#nv").classList.toggle("o");
+        $("#bg").setAttribute("aria-expanded", o);
+      };
+      $$("#nv a").forEach(
+        (a) => (a.onclick = () => $("#nv").classList.remove("o")),
+      );
+      $$("[data-k]").forEach((a) => {
+        const k = a.dataset.k;
+        if (k === "cv") {
+          if (CFG.cv) {
+            a.href = CFG.cv;
+            a.download = "";
+          } else {
+            a.href =
+              "mailto:" +
+              CFG.mail +
+              "?subject=" +
+              encodeURIComponent("Permintaan CV");
+            a.textContent = a.closest("header")
+              ? "✉ Minta CV"
+              : "✉ Minta CV via Email";
+          }
+        } else if (CFG[k]) {
+          a.href = CFG[k];
+          a.target = "_blank";
+          a.rel = "noopener";
+        } else a.remove();
+      });
+      if (CFG.photo)
+        $(".av svg").outerHTML =
+          '<img src="' +
+          CFG.photo +
+          '" alt="Foto Muhamad Ikhsan Ramadhan" style="display:block;width:100%">';
+      document.addEventListener("click", (e) => {
+        if (R.dataset.mode === "pro") return;
+        const w = ["POW!", "BAM!", "ZAP!", "WHAM!", "BOOM!"];
+        const f = document.createElement("span");
+        f.className = "fx";
+        f.textContent = w[(Math.random() * 5) | 0];
+        f.style.left = e.clientX - 30 + "px";
+        f.style.top = e.clientY - 20 + "px";
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 650);
+      });
+      $("#cp").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(CFG.mail);
+          toast("Email disalin! ✔");
+        } catch (e) {
+          toast("Email: " + CFG.mail);
+        }
+      };
+      const P = [
+        {
+          t: "AMDALNET",
+          e: "🌿",
+          c: "web qa",
+          r: "Programmer & QA Tester",
+          d: "Sistem informasi skala nasional milik Kementerian Lingkungan Hidup (KLH/BPLH).",
+          bg: "Proses dokumen lingkungan (AMDAL) membutuhkan sistem digital yang andal untuk banyak pengguna di tingkat nasional.",
+          so: "Mengembangkan dan memelihara fitur, sekaligus menguji sistem agar bug tertangkap sebelum rilis.",
+          st: ["PHP", "MySQL / PostgreSQL", "HTML · CSS · JS"],
+          ch: "Bekerja di kode skala besar dengan alur tim, dan disiplin menulis bug report.",
+          lk: [],
+          pv: 1,
+        },
+        {
+          t: "SMART-ECU Diagnosis AI",
+          e: "🏆",
+          c: "ai",
+          r: "Developer / Team Member",
+          d: "Diagnosis kerusakan mesin motor & mobil berbasis AI lewat analisis audio dan getaran. Juara 3 REACTOR Hackathon 2025.",
+          bg: "Mendiagnosis kerusakan mesin sering bergantung pada pengalaman mekanik dan memakan waktu.",
+          so: "Menganalisis suara dan getaran mesin dengan AI untuk memprediksi jenis kerusakan.",
+          st: ["AI / ML", "Analisis audio & getaran", "Web UI"],
+          ch: "Membangun prototipe dalam waktu singkat dan mempresentasikannya di depan juri.",
+          lk: [
+            ["Demo", ""],
+            ["GitHub", ""],
+          ],
+        },
+        {
+          t: "QA Case Study: Bug Report",
+          e: "🐞",
+          c: "qa",
+          r: "QA Tester",
+          d: "Contoh alur black-box testing dan pelaporan bug dari pengalaman di AMDALNET.",
+          bg: "Bug yang lolos ke produksi merugikan pengguna dan tim.",
+          so: "Menyusun test case, menjalankan black-box testing, menulis bug report yang jelas, lalu retest.",
+          st: ["Black-box testing", "Test case", "Bug reporting"],
+          ch: "Menulis langkah reproduksi yang bisa diikuti developer tanpa bertanya ulang.",
+          lk: [],
+        },
+      ];
+      $("#pg").innerHTML = P.map(
+        (p, i) =>
+          `<article class="pn card" data-c="${p.c}"><div class="em">${p.e}</div><h3>${p.t}</h3><p class="rl">${p.r}</p><p>${p.d}</p><div class="chips">${p.st.map((s) => `<span>${s}</span>`).join("")}</div><button class="btn sm" data-i="${i}">BACA ISSUE ▶</button></article>`,
+      ).join("");
+      $("#fl").onclick = (e) => {
+        const b = e.target.closest("[data-f]");
+        if (!b) return;
+        $$("#fl .btn").forEach((x) => x.classList.toggle("on", x === b));
+        $$(".card").forEach(
+          (c) =>
+            (c.hidden =
+              b.dataset.f !== "all" &&
+              !c.dataset.c.split(" ").includes(b.dataset.f)),
+        );
+      };
+      let last;
+      const md = $("#md"),
+        mb = $("#mb");
+      function close() {
+        md.hidden = true;
+        last && last.focus();
+      }
+      $("#pg").onclick = (e) => {
+        const b = e.target.closest("[data-i]");
+        if (!b) return;
+        const p = P[b.dataset.i];
+        last = b;
+        mb.innerHTML =
+          `<button class="btn sm x" id="mx" aria-label="Tutup">✖</button><h3>${p.e} ${p.t}</h3><p class="rl">${p.r}</p>` +
+          [
+            ["Latar Belakang Masalah", p.bg],
+            ["Solusi", p.so],
+            ["Peran Saya", p.r],
+          ]
+            .map(([a, t]) => `<h4>${a}</h4><p>${t}</p>`)
+            .join("") +
+          `<h4>Tech Stack</h4><div class="chips">${p.st.map((s) => `<span>${s}</span>`).join("")}</div><h4>Tantangan &amp; Pembelajaran</h4><p>${p.ch}</p>` +
+          (p.pv
+            ? "<h4>Catatan</h4><p>Ini sistem pemerintah, jadi detail sensitif dan kredensial tidak dipublikasikan.</p>"
+            : p.lk.some((l) => l[1])
+              ? "<h4>Tautan</h4>" +
+                p.lk
+                  .filter((l) => l[1])
+                  .map(
+                    (l) =>
+                      `<a class="btn sm c" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a> `,
+                  )
+                  .join("")
+              : "");
+        md.hidden = false;
+        mb.focus();
+        $("#mx").onclick = close;
+      };
+      md.onclick = (e) => {
+        if (e.target === md) close();
+      };
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !md.hidden) close();
+      });
+      $("#fm").onsubmit = (e) => {
+        e.preventDefault();
+        const f = ["n", "e", "s", "m"].map((i) => $("#" + i));
+        const rules = [
+          (v) => v.trim().length >= 2 || "Nama minimal 2 huruf.",
+          (v) => /^\S+@\S+\.\S+$/.test(v) || "Format email belum benar.",
+          (v) => v.trim().length >= 3 || "Subjek minimal 3 huruf.",
+          (v) => v.trim().length >= 10 || "Pesan minimal 10 karakter.",
+        ];
+        let ok = true;
+        f.forEach((el, i) => {
+          const r = rules[i](el.value);
+          el.nextElementSibling.textContent = r === true ? "" : r;
+          if (r !== true) ok = false;
+        });
+        if (!ok) {
+          toast("Gagal: periksa isian yang merah.");
+          return;
+        }
+        const a = document.createElement("a");
+        a.href =
+          "mailto:" +
+          CFG.mail +
+          "?subject=" +
+          encodeURIComponent(f[2].value) +
+          "&body=" +
+          encodeURIComponent(
+            f[3].value + "\n\n– " + f[0].value + " (" + f[1].value + ")",
+          );
+        a.click();
+        toast("Berhasil! Membuka aplikasi emailmu… 💥");
+        e.target.reset();
+      };
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach((x) => {
+            if (x.isIntersecting) {
+              x.target.classList.add("in");
+              io.unobserve(x.target);
+            }
+          }),
+        { threshold: 0.12 },
+      );
+      $$(".pn,.tl>.pn").forEach((x) => {
+        x.classList.add("rv");
+        io.observe(x);
+      });
+      const co = new IntersectionObserver((es) =>
+        es.forEach((x) => {
+          if (!x.isIntersecting) return;
+          co.disconnect();
+          $$("[data-n]").forEach((b) => {
+            const n = +b.dataset.n,
+              t0 = performance.now();
+            (function s(t) {
+              const p = Math.min((t - t0) / 900, 1);
+              b.textContent = Math.ceil(n * p);
+              if (p < 1) requestAnimationFrame(s);
+            })(t0);
+          });
+        }),
+      );
+      co.observe($("#st"));
+      const secs = $$("main section[id]"),
+        links = $$("#nv a");
+      function sc() {
+        const y = scrollY,
+          h = document.documentElement.scrollHeight - innerHeight;
+        $("#bar").style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
+        $("#hd").classList.toggle("sc", y > 20);
+        $("#top").classList.toggle("on", y > 600);
+        let cur = "home";
+        secs.forEach((s) => {
+          if (s.getBoundingClientRect().top < innerHeight * 0.35) cur = s.id;
+        });
+        links.forEach((a) => a.classList.toggle("on", a.hash === "#" + cur));
+      }
+      addEventListener("scroll", sc, { passive: true });
+      sc();
+      $("#top").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+    </script>
+  </body>
+</html>

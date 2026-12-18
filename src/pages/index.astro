@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Experience from '../components/Experience.astro';
+import Projects from '../components/Projects.astro';
+import Skills from '../components/Skills.astro';
+import QaSection from '../components/QaSection.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import Modal from '../components/Modal.astro';
+import Overlays from '../components/Overlays.astro';
+---
+
+<BaseLayout
+  title="Muhamad Ikhsan Ramadhan – Software Engineer &amp; Full-Stack Web Developer"
+  description="Portofolio Muhamad Ikhsan Ramadhan: Software Engineer, Full-Stack Web Developer, QA Tester. Juara 3 REACTOR Hackathon 2025."
+  ogDescription="Software Engineer & Full-Stack Web Developer. Proyek AMDALNET dan SMART-ECU Diagnosis AI."
+  searchDescription="Portofolio pribadi bertema buku komik milik mahasiswa Teknik Informatika dan software engineer. Pengunjung membaca pengalaman, proyek, skill, dan bisa mengirim pesan. Tampilan panel komik, balon ucapan, dan mode gelap. Mirip situs portofolio developer."
+>
+  <Header />
+  <main id="main">
+    <Hero />
+    <About />
+    <Experience />
+    <Projects />
+    <Skills />
+    <QaSection />
+    <Contact />
+  </main>
+  <Footer />
+  <Modal />
+  <Overlays />
+</BaseLayout>

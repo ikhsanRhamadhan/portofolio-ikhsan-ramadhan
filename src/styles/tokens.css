@@ -1,0 +1,47 @@
+:root {
+  --color-bg: #fff4d6;
+  --color-card: #fff;
+  --color-ink: #141414;
+  --color-line: #141414;
+  --color-shadow: #141414;
+  --color-accent-yellow: #ffd93b;
+  --color-accent-red: #e8232b;
+  --color-accent-blue: #2f6bff;
+  --color-accent-cyan: #6fdcff;
+  --color-dot: rgba(0, 0, 0, 0.13);
+  --color-nav: #ffd93b;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-bg: #15152e;
+    --color-card: #23234a;
+    --color-ink: #f6f2e6;
+    --color-line: #f6f2e6;
+    --color-shadow: #ffd93b;
+    --color-dot: rgba(255, 255, 255, 0.08);
+    --color-nav: #2a2a5a;
+  }
+}
+
+:root[data-theme='dark'] {
+  --color-bg: #15152e;
+  --color-card: #23234a;
+  --color-ink: #f6f2e6;
+  --color-line: #f6f2e6;
+  --color-shadow: #ffd93b;
+  --color-dot: rgba(255, 255, 255, 0.08);
+  --color-nav: #2a2a5a;
+}
+
+:root[data-mode='pro'] {
+  --color-accent-yellow: #dce6ff;
+  --color-accent-red: #2f55d4;
+  --color-accent-cyan: #e3f2ff;
+  --color-dot: transparent;
+  --color-shadow: rgba(0, 0, 0, 0.18);
+  --color-nav: var(--color-card);
+}

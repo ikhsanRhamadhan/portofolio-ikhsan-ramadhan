@@ -1,0 +1,43 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+import '../styles/layout.css';
+import '../styles/mode-pro.css';
+
+interface Props {
+  title: string;
+  description: string;
+  ogDescription: string;
+  searchDescription: string;
+}
+
+const { title, description, ogDescription, searchDescription } = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>{title}</title>
+    <meta name="claude:search" content={searchDescription} />
+    <meta name="description" content={description} />
+    <meta property="og:title" content="Muhamad Ikhsan Ramadhan – Portofolio" />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:type" content="website" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>
