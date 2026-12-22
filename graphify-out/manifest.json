@@ -95,8 +95,8 @@
     "semantic_hash": ""
   },
   "src/scripts/contact.js": {
-    "mtime": 1797947291.7415457,
-    "ast_hash": "991c4efd0fa7cdaa73c2722fed2ed45c",
+    "mtime": 1797949623.195506,
+    "ast_hash": "c9a5fcc20fea249f01ff84eb840a7f98",
     "semantic_hash": ""
   },
   "src/scripts/dom.js": {
@@ -155,18 +155,28 @@
     "semantic_hash": ""
   },
   "src/lib/contactEmail.ts": {
-    "mtime": 1797947215.0017338,
-    "ast_hash": "91269944e725a6383dcac5553aa0344b",
+    "mtime": 1797949593.9143054,
+    "ast_hash": "da88b51548da310afd55ca5ea7dad0be",
     "semantic_hash": ""
   },
   "src/pages/api/contact.ts": {
-    "mtime": 1797947233.560599,
-    "ast_hash": "9ac3e02ab4eb4e3a3c9ad716052f293c",
+    "mtime": 1797949601.3939044,
+    "ast_hash": "23fb17e9cf89bb2e10af31da4b566bfa",
     "semantic_hash": ""
   },
   "public/img/ikhsan.jpg": {
     "mtime": 1797946474.7296169,
     "ast_hash": "1837d26216203140dafeef2725c6de3d",
+    "semantic_hash": ""
+  },
+  "src/lib/contactStatusStore.ts": {
+    "mtime": 1797949564.082648,
+    "ast_hash": "d135d2a5111dafbae894754783d51f16",
+    "semantic_hash": ""
+  },
+  "src/pages/api/contact/status.ts": {
+    "mtime": 1797949610.087842,
+    "ast_hash": "8963e1ede9e0142d3ab348420c4f0321",
     "semantic_hash": ""
   }
 }

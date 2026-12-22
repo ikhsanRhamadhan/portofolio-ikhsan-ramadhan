@@ -88,14 +88,22 @@ export function validateContactPayload(payload: ContactPayload): ValidationError
 
 type ContactEnvName = 'RESEND_API_KEY' | 'CONTACT_FROM_EMAIL' | 'CONTACT_TO_EMAIL';
 
-// Read secrets from runtime process.env so Vercel environment variables are used
-// instead of values baked into the bundle at build time.
+// Read secrets from runtime process.env first (Vercel dashboard env), then fall back
+// to import.meta.env (Vite-loaded .env) so local development still works without
+// baking secrets into the bundle at build time.
 function readRuntimeEnv(name: ContactEnvName): string | undefined {
-  const value = process.env[name];
-  if (typeof value !== 'string' || value.trim().length === 0) {
-    return undefined;
+  const processValue = process.env[name];
+  if (typeof processValue === 'string' && processValue.trim().length > 0) {
+    return processValue.trim();
   }
-  return value.trim();
+
+  // eslint-disable-next-line no-undef
+  const viteValue = typeof import.meta.env !== 'undefined' ? (import.meta.env as Record<string, string | undefined>)[name] : undefined;
+  if (typeof viteValue === 'string' && viteValue.trim().length > 0) {
+    return viteValue.trim();
+  }
+
+  return undefined;
 }
 
 function readRequiredEnv(name: 'RESEND_API_KEY'): string {

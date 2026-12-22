@@ -8,9 +8,5 @@
   "6": "tsconfig.json",
   "7": "astro.config.mjs",
   "8": "env.d.ts",
-  "9": "contact.js",
-  "10": "apiResponse.ts",
-  "11": "ContactValidationError",
-  "12": "EmailDeliveryError",
-  "13": "parseContactPayload"
+  "9": "contact.js"
 }

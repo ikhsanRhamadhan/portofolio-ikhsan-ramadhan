@@ -110,7 +110,7 @@
 }
 
 .grid--two-column {
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
 }
 
 .issue-caption {
@@ -261,6 +261,55 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .role-text {
     color: var(--color-accent-cyan);
+  }
+}
+
+@media (max-width: 600px) {
+  .button {
+    font-size: 18px;
+    padding: 6px 14px;
+  }
+
+  .call-to-action {
+    gap: 10px;
+  }
+
+  .call-to-action .button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .speech-bubble {
+    padding: 12px 14px;
+    margin: 8px 0 28px;
+  }
+
+  .award-badge {
+    width: 96px;
+    height: 96px;
+    font-size: 20px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .filter-group .button {
+    font-size: 16px;
+  }
+
+  .qa-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bug-report {
+    font-size: 14px;
+    overflow-wrap: break-word;
+  }
+
+  .contact-grid .button {
+    font-size: 17px;
+    overflow-wrap: break-word;
   }
 }
 
