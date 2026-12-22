@@ -86,20 +86,28 @@ export function validateContactPayload(payload: ContactPayload): ValidationError
   return errors;
 }
 
-function readRequiredEnv(name: 'RESEND_API_KEY'): string {
-  const value = import.meta.env[name];
+type ContactEnvName = 'RESEND_API_KEY' | 'CONTACT_FROM_EMAIL' | 'CONTACT_TO_EMAIL';
+
+// Read secrets from runtime process.env so Vercel environment variables are used
+// instead of values baked into the bundle at build time.
+function readRuntimeEnv(name: ContactEnvName): string | undefined {
+  const value = process.env[name];
   if (typeof value !== 'string' || value.trim().length === 0) {
-    throw new EmailDeliveryError(`Konfigurasi server belum lengkap (${name}).`, 'configuration');
+    return undefined;
   }
   return value.trim();
 }
 
-function readOptionalEnv(name: 'CONTACT_FROM_EMAIL' | 'CONTACT_TO_EMAIL', fallback: string): string {
-  const value = import.meta.env[name];
-  if (typeof value !== 'string' || value.trim().length === 0) {
-    return fallback;
+function readRequiredEnv(name: 'RESEND_API_KEY'): string {
+  const value = readRuntimeEnv(name);
+  if (value === undefined) {
+    throw new EmailDeliveryError(`Konfigurasi server belum lengkap (${name}).`, 'configuration');
   }
-  return value.trim();
+  return value;
+}
+
+function readOptionalEnv(name: 'CONTACT_FROM_EMAIL' | 'CONTACT_TO_EMAIL', fallback: string): string {
+  return readRuntimeEnv(name) ?? fallback;
 }
 
 function buildMessageText(payload: ContactPayload): string {
