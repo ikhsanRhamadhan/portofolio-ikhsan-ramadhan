@@ -22,16 +22,18 @@ import { SITE_CONFIG } from '../data/siteConfig.js';
     </div>
     <form class="panel" id="contact-form" novalidate>
       <label
-        >Nama<input id="name" autocomplete="name" /><span class="error-message"></span
+        >Nama<input id="name" name="name" autocomplete="name" /><span class="error-message"></span
       ></label>
       <label
-        >Email<input id="email" type="email" autocomplete="email" /><span
+        >Email<input id="email" name="email" type="email" autocomplete="email" /><span
           class="error-message"
         ></span
       ></label>
-      <label>Subjek<input id="subject" /><span class="error-message"></span></label>
+      <label>Subjek<input id="subject" name="subject" /><span class="error-message"></span></label>
       <label
-        >Pesan<textarea id="message" rows="4"></textarea><span class="error-message"></span
+        >Pesan<textarea id="message" name="message" rows="4"></textarea><span
+          class="error-message"
+        ></span
       ></label>
       <button class="button" type="submit">KIRIM PESAN!</button>
     </form>
