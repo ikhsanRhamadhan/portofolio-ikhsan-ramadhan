@@ -17,10 +17,15 @@ export class ContactValidationError extends Error {
   }
 }
 
+export type EmailDeliveryErrorStage = 'configuration' | 'provider';
+
 export class EmailDeliveryError extends Error {
-  public constructor(message: string) {
+  public readonly stage: EmailDeliveryErrorStage;
+
+  public constructor(message: string, stage: EmailDeliveryErrorStage = 'provider') {
     super(message);
     this.name = 'EmailDeliveryError';
+    this.stage = stage;
   }
 }
 
@@ -84,7 +89,7 @@ export function validateContactPayload(payload: ContactPayload): ValidationError
 function readRequiredEnv(name: 'RESEND_API_KEY'): string {
   const value = import.meta.env[name];
   if (typeof value !== 'string' || value.trim().length === 0) {
-    throw new EmailDeliveryError(`Konfigurasi server belum lengkap (${name}).`);
+    throw new EmailDeliveryError(`Konfigurasi server belum lengkap (${name}).`, 'configuration');
   }
   return value.trim();
 }
@@ -101,7 +106,7 @@ function buildMessageText(payload: ContactPayload): string {
   return `${payload.message}\n\n---\nNama: ${payload.name}\nEmail: ${payload.email}`;
 }
 
-export async function sendContactEmail(payload: ContactPayload): Promise<void> {
+export async function sendContactEmail(payload: ContactPayload): Promise<string> {
   const errors = validateContactPayload(payload);
   if (Object.keys(errors).length > 0) {
     throw new ContactValidationError(errors);
@@ -126,12 +131,20 @@ export async function sendContactEmail(payload: ContactPayload): Promise<void> {
     }),
   });
 
-  if (response.ok) {
-    return;
+  const responseText = await response.text();
+  if (!response.ok) {
+    // Keep provider details in server logs only so the client never sees raw API errors.
+    console.error('Resend API error:', response.status, responseText);
+    throw new EmailDeliveryError('Gagal mengirim email. Silakan coba lagi.');
   }
 
-  // Read the provider response for diagnostics without leaking it to the client.
-  const responseText = await response.text();
-  console.error('Resend API error:', response.status, responseText);
-  throw new EmailDeliveryError('Gagal mengirim email. Silakan coba lagi.');
+  try {
+    const result = JSON.parse(responseText) as { id?: unknown };
+    return typeof result.id === 'string' ? result.id : '';
+  } catch (error: unknown) {
+    if (error instanceof SyntaxError) {
+      return '';
+    }
+    throw error;
+  }
 }

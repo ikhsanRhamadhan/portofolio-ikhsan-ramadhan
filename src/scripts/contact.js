@@ -3,6 +3,7 @@ import { select } from './dom.js';
 import { showToast } from './theme.js';
 
 const CONTACT_ENDPOINT = '/api/contact';
+const REQUEST_ID_HEADER = 'X-Request-Id';
 const SUBMIT_IDLE_LABEL = 'KIRIM PESAN!';
 const SUBMIT_LOADING_LABEL = 'MENGIRIM...';
 
@@ -99,9 +100,11 @@ export function initContact() {
         body: JSON.stringify(payload),
       });
 
+      const requestId = response.headers.get(REQUEST_ID_HEADER);
       const result = /** @type {{success?: boolean, message?: string}} */ (await response.json());
       if (!response.ok || result.success !== true) {
-        showToast(result.message || 'Gagal mengirim pesan. Coba lagi.');
+        const message = result.message || 'Gagal mengirim pesan. Coba lagi.';
+        showToast(requestId ? `${message} (ID: ${requestId})` : message);
         return;
       }
 
